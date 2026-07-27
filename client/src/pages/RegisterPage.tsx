@@ -24,8 +24,19 @@ export function RegisterPage() {
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    if (password.length < 6) {
+    if (name.length < 2) {
+      setError("Name must be at least 2 characters");
+      return;
+    }
+    else if (!/\S+@\S+\.\S+/.test(email)) {
+      setError("Please enter a valid email address");
+      return;
+    }
+    else if (password.length < 6) {
       setError("Password must be at least 6 characters");
+      return;
+    }else if (password.length > 20) {
+      setError("Password must be less than 20 characters");
       return;
     }
     setIsSubmitting(true);
