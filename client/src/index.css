@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Neutral surfaces */
+  --color-surface: #fcfcfb;
+  --color-surface-dark: #111113;
+  --color-surface-raised: #ffffff;
+  --color-surface-raised-dark: #19191c;
+
+  /* Brand accent */
+  --color-brand-50: #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+
+  /* Status */
+  --color-good: #0ca30c;
+  --color-warning: #d97706;
+  --color-critical: #d03b3b;
+
+  /* Validated categorical palette (dataviz skill) — one hue per category,
+     fixed order, never reassigned by rank. */
+  --color-cat-food: #2a78d6;
+  --color-cat-travel: #1baf7a;
+  --color-cat-shopping: #eda100;
+  --color-cat-bills: #008300;
+  --color-cat-entertainment: #4a3aa7;
+  --color-cat-health: #e34948;
+  --color-cat-education: #e87ba4;
+  --color-cat-others: #eb6834;
+  --color-cat-investment: #a0522d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  @apply bg-surface text-neutral-900 dark:bg-surface-dark dark:text-neutral-100;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-300 dark:bg-neutral-700 rounded-full;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
