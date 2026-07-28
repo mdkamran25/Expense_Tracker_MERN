@@ -81,10 +81,10 @@ export function RecurringPage() {
           <p className="text-sm text-neutral-400">Rent, subscriptions, and other monthly charges.</p>
         </div>
         <div className="flex gap-2">
-          {/* <Button variant="secondary" onClick={handleProcess} isLoading={isProcessing}>
+           <Button variant="secondary" onClick={handleProcess} isLoading={isProcessing}>
             <PlayCircle size={16} />
             Process due
-          </Button> */}
+          </Button>
           <Button onClick={() => setIsFormOpen(true)}>
             <Plus size={16} />
             Add
