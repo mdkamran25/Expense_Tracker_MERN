@@ -10,7 +10,7 @@ interface AnimatedNumberProps {
 export function AnimatedNumber({ value, prefix = "", decimals = 0 }: AnimatedNumberProps) {
   const motionValue = useMotionValue(0);
   const rounded = useTransform(motionValue, (v) =>
-    `${prefix}${v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`
+    `${prefix}${v.toLocaleString("en-IN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`
   );
   const isFirstRender = useRef(true);
 

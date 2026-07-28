@@ -33,6 +33,12 @@ export function IncomePage() {
     summaryApi.getMonthlySummary().then((s) => setMonthTotal(s.income));
   }, []);
 
+  function isCurrentMonth(dateStr: string): boolean {
+    const now = new Date();
+    const d = new Date(dateStr);
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  }
+
   async function refresh() {
     setIsLoading(true);
     try {
@@ -55,6 +61,9 @@ export function IncomePage() {
   async function handleAdd(values: incomeApi.AddIncomeInput) {
     await incomeApi.addIncome(values);
     showToast("success", "Income added");
+    if (isCurrentMonth(values.date)) {
+      setMonthTotal((prev) => (prev ?? 0) + values.amount);
+    }
     await refresh();
   }
 
@@ -65,6 +74,9 @@ export function IncomePage() {
       await incomeApi.deleteIncome(deleting._id);
       showToast("success", "Income deleted");
       setDeleting(null);
+      if (isCurrentMonth(deleting.date)) {
+        setMonthTotal((prev) => (prev !== null ? prev - deleting.amount : prev));
+      }
       await refresh();
     } catch (err) {
       showToast("error", apiErrorMessage(err));

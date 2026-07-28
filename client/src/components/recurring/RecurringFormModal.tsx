@@ -5,6 +5,7 @@ import { Select } from "../ui/Select";
 import { Button } from "../ui/Button";
 import { CATEGORIES, ACCOUNTS } from "../../types";
 import { apiErrorMessage } from "../../lib/api";
+import { cleanAmountInput, formatAmountInput } from "../../lib/format";
 import type { AddRecurringInput } from "../../api/recurring";
 
 interface RecurringFormModalProps {
@@ -72,12 +73,11 @@ export function RecurringFormModal({ isOpen, onClose, onSubmit }: RecurringFormM
           <Input
             label="Amount"
             name="amount"
-            type="number"
-            step="0.01"
-            min="0.01"
+            type="text"
+            inputMode="decimal"
             required
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            value={formatAmountInput(amount)}
+            onChange={(e) => setAmount(cleanAmountInput(e.target.value))}
           />
           <Input
             label="Day of month"
