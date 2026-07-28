@@ -9,7 +9,7 @@ import { CategoryIconAvatar } from "../components/ui/CategoryIconAvatar";
 import * as budgetsApi from "../api/budgets";
 import * as summaryApi from "../api/summary";
 import { CATEGORIES, type Category } from "../types";
-import { formatCurrency } from "../lib/format";
+import { cleanAmountInput, formatAmountInput, formatCurrency } from "../lib/format";
 import { apiErrorMessage } from "../lib/api";
 import { useToast } from "../context/ToastContext";
 
@@ -143,11 +143,13 @@ export function BudgetsPage() {
                     {isEditing ? (
                       <div className="mt-2 flex items-center gap-2">
                         <input
-                          type="number"
-                          min="0"
+                          type="text"
+                          inputMode="decimal"
                           autoFocus
-                          value={drafts[category] ?? ""}
-                          onChange={(e) => setDrafts((prev) => ({ ...prev, [category]: e.target.value }))}
+                          value={formatAmountInput(drafts[category] ?? "")}
+                          onChange={(e) =>
+                            setDrafts((prev) => ({ ...prev, [category]: cleanAmountInput(e.target.value) }))
+                          }
                           className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-1.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-neutral-700 dark:bg-neutral-900"
                         />
                         <Button size="sm" onClick={() => handleSave(category)} isLoading={savingCategory === category}>
