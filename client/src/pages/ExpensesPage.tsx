@@ -36,6 +36,12 @@ export function ExpensesPage() {
     summaryApi.getMonthlySummary().then((s) => setMonthTotal(s.expense));
   }, []);
 
+  function isCurrentMonth(dateStr: string): boolean {
+    const now = new Date();
+    const d = new Date(dateStr);
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  }
+
   async function refresh() {
     setIsLoading(true);
     try {
@@ -58,6 +64,9 @@ export function ExpensesPage() {
   async function handleAdd(values: ExpenseFormValues) {
     await expensesApi.addExpense(values);
     showToast("success", "Expense added");
+    if (isCurrentMonth(values.date)) {
+      setMonthTotal((prev) => (prev ?? 0) + values.amount);
+    }
     await refresh();
   }
 
@@ -65,6 +74,13 @@ export function ExpensesPage() {
     if (!editing) return;
     await expensesApi.editExpense(editing._id, values);
     showToast("success", "Expense updated");
+    setMonthTotal((prev) => {
+      if (prev === null) return prev;
+      let next = prev;
+      if (isCurrentMonth(editing.date)) next -= editing.amount;
+      if (isCurrentMonth(values.date)) next += values.amount;
+      return next;
+    });
     await refresh();
   }
 
@@ -75,6 +91,9 @@ export function ExpensesPage() {
       await expensesApi.deleteExpense(deleting._id);
       showToast("success", "Expense deleted");
       setDeleting(null);
+      if (isCurrentMonth(deleting.date)) {
+        setMonthTotal((prev) => (prev !== null ? prev - deleting.amount : prev));
+      }
       await refresh();
     } catch (err) {
       showToast("error", apiErrorMessage(err));
