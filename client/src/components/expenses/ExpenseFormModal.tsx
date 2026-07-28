@@ -7,6 +7,7 @@ import { CATEGORIES, ACCOUNTS, type Expense } from "../../types";
 import { apiErrorMessage } from "../../lib/api";
 import { CATEGORY_ICONS } from "../../lib/categoryIcons";
 import { CATEGORY_COLORS } from "../../lib/chartColors";
+import { cleanAmountInput, formatAmountInput } from "../../lib/format";
 
 export interface ExpenseFormValues {
   amount: number;
@@ -88,18 +89,17 @@ export function ExpenseFormModal({ isOpen, onClose, onSubmit, initial }: Expense
   }
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={initial ? "Edit expense" : "Add expense"}>
+    <Modal isOpen={isOpen} onClose={onClose} title={initial ? "Edit Expense" : "Add Expense"}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-4">
           <Input
             label="Amount"
             name="amount"
-            type="number"
-            step="0.01"
-            min="0.01"
+            type="text"
+            inputMode="decimal"
             required
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            value={formatAmountInput(amount)}
+            onChange={(e) => setAmount(cleanAmountInput(e.target.value))}
           />
           <Input
             label="Date"
@@ -172,7 +172,7 @@ export function ExpenseFormModal({ isOpen, onClose, onSubmit, initial }: Expense
             Cancel
           </Button>
           <Button type="submit" isLoading={isSubmitting}>
-            {initial ? "Save changes" : "Add expense"}
+            {initial ? "Save changes" : "Add Expense"}
           </Button>
         </div>
       </form>

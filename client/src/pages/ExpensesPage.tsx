@@ -146,7 +146,7 @@ export function ExpensesPage() {
                 setIsFormOpen(true);
               }}
             >
-              <Plus size={14} /> Add expense
+              <Plus size={14} /> Add Expense
             </Button>
           }
         />

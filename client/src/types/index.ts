@@ -6,8 +6,8 @@ export const CATEGORIES = [
   "Entertainment",
   "Health",
   "Education",
-  "Others",
   "Investment",
+  "Others",
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
